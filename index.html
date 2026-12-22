@@ -1,743 +1,299 @@
 <!DOCTYPE html>
-<html ng-app='AngularApp'>
-  <head>
-    <title>G.Trigeorgis</title>
-    <link href='/css/main.css' rel='stylesheet'>
-    <link href='/css/syntax.css' rel='stylesheet'>
-    <script src='//cdnjs.cloudflare.com/ajax/libs/angular.js/1.3.15/angular.js'></script>
-    <script src='//cdnjs.cloudflare.com/ajax/libs/jquery/1.9.1/jquery.min.js'></script>
-    <script src='/js/jquery.justified.min.js'></script>
-    <script src='/js/bootstrap.min.js'></script>
-    <script src='/js/bootstrap-sprockets.js'></script>
-    <script src='/js/application.js'></script>
-    <link href='http://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
-    <link href='http://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
-    <link href='//brick.a.ssl.fastly.net/Andada:400,400i/Alegreya:400,700/Oswald:700' rel='stylesheet'>
-    <link href='//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css' rel='stylesheet'>
-    <link href='/favicon.png' rel='icon' type='image/png'>
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-  </head>
-  <body class='index' id='page-top'>
-    <!-- Navigation -->
-    <div class='screen'>
-      <headerperm>
-        <nav class='navbar navbar-default navbar-fixed-top'>
-          <!-- Brand and toggle get grouped for better mobile display -->
-          <div class='navbar-header page-scroll'>
-            <button class='navbar-toggle' data-target='#bs-example-navbar-collapse-1' data-toggle='collapse' type='button'>
-              <span class='sr-only'>Toggle navigation</span>
-              <span class='icon-bar'></span>
-              <span class='icon-bar'></span>
-              <span class='icon-bar'></span>
-            </button>
-            <!-- %a.navbar-brand{:href => "#page-top"} George Trigeorgis -->
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>George Trigeorgis – Machine Learning &amp; Optimisation</title>
+  <meta name="description" content="George Trigeorgis – Senior Quant for GQS, Citadel. Optimisation, deep component analysis, 3D reconstruction and manifold learning." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=2" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="George Trigeorgis Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">G. TRIGEORGIS</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#about"><span class="nav-idx">01</span> About</a>
+        <a href="#publications"><span class="nav-idx">02</span> Index</a>
+        <a href="#plates"><span class="nav-idx">03</span> Plates</a>
+        <a href="#contact"><span class="nav-idx">04</span> Contact</a>
+      </nav>
+
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle darkroom mode">
+        <span class="theme-indicator" aria-hidden="true"></span>
+        <span class="theme-label">Darkroom</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-canvas-wrap">
+        <canvas id="heroCanvas" aria-label="Interactive optimisation landscape"></canvas>
+        <div class="canvas-hud">
+          <div class="hud-left">
+            <span class="hud-badge">LIVE STUDY</span>
+            <span class="hud-readout" id="hudReadout">x: 0.00 · y: 0.00 · f(x,y): 0.42</span>
           </div>
-          <!-- Collect the nav links, forms, and other content for toggling -->
-          <div class='collapse navbar-collapse' id='bs-example-navbar-collapse-1' ng-controller='ScrollCtrl'>
-            <ul class='nav navbar-nav navbar-right'>
-              <li class='page-scroll'>
-                <a ng-click="gotoElement('verytop')">Home</a>
-              </li>
-              <li class='page-scroll'>
-                <a ng-click="gotoElement('papers')">Publications</a>
-              </li>
-              <li class='page-scroll'>
-                <a ng-click="gotoElement('gallery')">Gallery</a>
-              </li>
-              <li class='page-scroll'>
-                <a ng-click="gotoElement('contact')">Contact</a>
-              </li>
-            </ul>
+          <div class="hud-controls" role="tablist" aria-label="Generative mode">
+            <button class="hud-btn is-active" data-mode="contour" role="tab" aria-selected="true">01 Contour Descent</button>
+            <button class="hud-btn" data-mode="manifold" role="tab" aria-selected="false">02 Manifold Mesh</button>
+            <button class="hud-btn" data-mode="warping" role="tab" aria-selected="false">03 Time Warping</button>
           </div>
-        </nav>
-        <div class='heightdiv' style='height: 50px;'></div>
-        <!-- Header -->
-      </headerperm>
-      <div class='content-wrapper'>
-        <div class='content'>
-          <!-- About Section -->
-<section class='success'>
-  <div class='container'>
-    <div class='row'>
-      <div class='col-lg-2 col-md-2 col-xs-2'>
-        <img alt='' class='me' src='/imgs/me.jpg' width='300px'>
-      </div>
-      <div class='col-lg-8 col-lg-offset-2'>
-        <p>Welcome to my page!</p>
-        <p>My name is George and I like to think about optimisation problems.</p>
-        <p>I am currently a machine learning researcher with Citadel, London. I obtained my Ph.D. in machine learning from the Department of Computing, at Imperial College London (2013-2017). My work mostly focused in the unification of component analysis techniques with deep learning, predominantly for unsupervised and semi-supervised applications.</p>
-        <p>The application areas I touched upon are that of 3d reconstruction, object alignment,  facial biometrics, and emotion recognition.</p>
-        <p>
-          I am also lucky enough to be a recipient of the prestigious
-          <a href='https://research.googleblog.com/2017/04/announcing-2017-google-phd-fellows-for.html' style='color:black;text-decoration:underline'>Google Fellowship in Machine Perception, Speech Technology, and Computer Vision.</a>
-        </p>
-        <br>
-        <br>
-        <p>
-          You can reach me at
-          <a href='trigeorgis@gmail.com'>trigeorgis@gmail.com</a>
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-<section id='papers'>
-  <div class='container'>
-    <div class='row'>
-      <div class='col-lg-12 text-center'>
-        <h2>Articles</h2>
-        <hr class='star-primary'>
-      </div>
-    </div>
-    <div class='row'>
-      <div class='col-lg-2 col-xd-4 col-md-4'></div>
-      <div class='col-lg-8 col-xd-8 col-md-8'>
-        
-        
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>Joint multi-view face alignment in the wild</div>
-  <div class='authors'> J. Deng,  G. Trigeorgis,  Y. Zhou,  S. Zafeiriou</div>
-  <div class='rest'>IEEE Transactions on Image Processing, 2019</div>
-  <div class='description'>
-    
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@article{deng2019joint,
-  title = {Joint multi-view face alignment in the wild},
-  author = {Deng, Jiankang and Trigeorgis, George and Zhou, Yuxiang and Zafeiriou, Stefanos},
-  journal = {IEEE Transactions on Image Processing},
-  volume = {28},
-  number = {7},
-  pages = {3636--3648},
-  year = {2019},
-  publisher = {IEEE}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>Deep Canonical Time Warping for simultaneous alignment and representation learning of sequences</div>
-  <div class='authors'> G. Trigeorgis,  M. Nicolaou,  S. Zafeiriou,  B. Schuller</div>
-  <div class='rest'>Transactions of Pattern Analysis and Machine Intelligence (TPAMI), 2018</div>
-  <div class='description'>
-    
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@article{dsnmf2015,
-  title = {{Deep Canonical Time Warping for simultaneous alignment and representation learning of sequences}},
-  author = {Trigeorgis, George and Nicolaou, Mihalis and Zafeiriou, Stefanos and Schuller, Bjoern W.},
-  journal = {{Transactions of Pattern Analysis and Machine Intelligence (TPAMI)}},
-  year = {2018}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>A deep matrix factorization method for learning attribute representations</div>
-  <div class='authors'> G. Trigeorgis,  K. Bousmalis,  S. Zafeiriou,  B. Schuller</div>
-  <div class='rest'>Transactions of Pattern Analysis and Machine Intelligence (TPAMI), 2016</div>
-  <div class='description'>
-    
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    <a href='http://arxiv.org/abs/1509.03248'>[pdf]</a>
-    
-    
-    
-    <a href='https://github.com/trigeorgis/deep-semi-nmf'>[code]</a>
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@article{dsnmf2015,
-  title = {{A deep matrix factorization method for learning attribute representations}},
-  author = {Trigeorgis, George and Bousmalis, Konstantinos and Zafeiriou, Stefanos and Schuller, Bjoern W.},
-  journal = {{Transactions of Pattern Analysis and Machine Intelligence (TPAMI)}},
-  year = {2016}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>An algorithm for finding biologically significant features in microarray data based on a priori manifold learning</div>
-  <div class='authors'> Z. Hira*,  G. Trigeorgis*,  D. Gillies</div>
-  <div class='rest'>PloS one, 2014</div>
-  <div class='description'>
-    * denotes joint authorship.
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    <a href='http://www.plosone.org/article/info%3Adoi%2F10.1371%2Fjournal.pone.0090562'>[pdf]</a>
-    
-    
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@article{manifold2014,
-  title = {{An algorithm for finding biologically significant features in microarray data based on a priori manifold learning}},
-  author = {Hira, Zena M and Trigeorgis, George and Gillies, Duncan F},
-  journal = {PloS one},
-  volume = {9},
-  number = {3},
-  pages = {e90562},
-  year = {2014},
-  publisher = {Public Library of Science}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-      </div>
-    </div>
-    <div class='row'>
-      <div class='col-lg-12 text-center'>
-        <h2>Conference Publications</h2>
-        <hr class='star-primary'>
-      </div>
-    </div>
-    <div class='row'>
-      <div class='col-lg-2 col-xd-4 col-md-4'></div>
-      <div class='col-lg-8 col-xd-8 col-md-8'>
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>Deep and Deformable: Convolutional Mixtures of Deformable Part-Based Models</div>
-  <div class='authors'> K. Songsri-in,  G. Trigeorgis,  S. Zafeiriou</div>
-  <div class='rest'>2018 13th IEEE International Conference on Automatic Face & Gesture Recognition (FG 2018), 2018</div>
-  <div class='description'>
-    Best paper award
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@inproceedings{songsri2018deep,
-  title = {Deep and Deformable: Convolutional Mixtures of Deformable Part-Based Models},
-  author = {Songsri-in, Kritaphat and Trigeorgis, George and Zafeiriou, Stefanos},
-  booktitle = {2018 13th IEEE International Conference on Automatic Face \&amp; Gesture Recognition (FG 2018)},
-  pages = {218--225},
-  year = {2018},
-  organization = {IEEE}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>Normal Estimation For "in-the-wild" Faces Using Fully Convolutional Networks</div>
-  <div class='authors'> G. Trigeorgis,  P. Snape,  S. Zafeiriou,  I. Kokkinos</div>
-  <div class='rest'>Computer Vision and Pattern Recognition (CVPR), 2017</div>
-  <div class='description'>
-    
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    <a href='https://ibug.doc.ic.ac.uk/media/uploads/documents/normal_estimation__cvpr_2017_-4.pdf'>[pdf]</a>
-    
-    
-    <a href='https://www.doc.ic.ac.uk/~gt108/papers/trigeorgis2017normals_supp.pdf'>[supp]</a>
-    
-    
-    <a href='https://github.com/trigeorgis/face_normals_cvpr17'>[code]</a>
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@inproceedings{trigeorgis2017normals,
-  author = {Trigeorgis, George and Snape, Patrick and Zafeiriou, Stefanos and Kokkinos, Iasonas},
-  booktitle = {{Computer Vision and Pattern Recognition (CVPR)}},
-  title = {{Normal Estimation For &quot;in-the-wild&quot; Faces Using Fully Convolutional Networks}},
-  year = {2017}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>3D Face Morphable Models "In-the-Wild"</div>
-  <div class='authors'> J. Booth,  E. Antonakos,  S. Ploumpis,  G. Trigeorgis,  Y. Panagakis,  S. Zafeiriou</div>
-  <div class='rest'>Computer Vision and Pattern Recognition (CVPR), 2017</div>
-  <div class='description'>
-    Spotlight.
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    <a href='https://ibug.doc.ic.ac.uk/media/uploads/documents/1701.05360v1.pdf'>[pdf]</a>
-    
-    
-    
-    <a href='https://github.com/menpo/menpo3d/tree/master/menpo3d/morphablemodel'>[code]</a>
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@inproceedings{booth2017itw3dmm,
-  author = {Booth, J. and Antonakos, E. and Ploumpis, S. and Trigeorgis, G. and Panagakis, Y. and Zafeiriou, S.},
-  booktitle = {{Computer Vision and Pattern Recognition (CVPR)}},
-  month = jan,
-  title = {3D Face Morphable Models &quot;In-the-Wild&quot;},
-  url = {https://arxiv.org/abs/1701.05360},
-  year = {2017},
-  month_numeric = {1}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>DenseReg: Fully Convolutional Dense Shape Regression In-the-Wild</div>
-  <div class='authors'> R. Guler,  G. Trigeorgis,  E. Antonakos,  P. Snape,  S. Zafeiriou,  I. Kokkinos</div>
-  <div class='rest'>Computer Vision and Pattern Recognition (CVPR), 2017</div>
-  <div class='description'>
-    
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    <a href='https://ibug.doc.ic.ac.uk/media/uploads/documents/guler2017densereg.pdf'>[pdf]</a>
-    
-    
-    
-    <a href='https://github.com/ralpguler/DenseReg'>[code]</a>
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@inproceedings{guler2017densereg,
-  author = {Guler, R. and Trigeorgis, George and Antonakos, E. and Snape, P. and Zafeiriou, S. and Kokkinos, I.},
-  booktitle = {{Computer Vision and Pattern Recognition (CVPR)}},
-  title = {DenseReg: Fully Convolutional Dense Shape Regression In-the-Wild},
-  url = {https://arxiv.org/pdf/1612.01202v1.pdf},
-  year = {2017}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>Domain Separation Networks</div>
-  <div class='authors'> K. Bousmalis*,  G. Trigeorgis*,  N. Silberman,  D. Krishnan,  D. Erhan</div>
-  <div class='rest'>Neural Information Processing Systems (NIPS), 2016</div>
-  <div class='description'>
-    * denotes joint first-authorship.
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    <a href='http://arxiv.org/pdf/1608.06019.pdf'>[pdf]</a>
-    
-    
-    
-    <a href='https://github.com/tensorflow/models/tree/master/domain_adaptation'>[code]</a>
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@inproceedings{domain_separation_nets16,
-  title = {{Domain Separation Networks}},
-  author = {Bousmalis, Konstantinos and Trigeorgis, George and Silberman, Nathan and Krishnan, Dilip and Erhan, Dumitru},
-  booktitle = {{Neural Information Processing Systems (NIPS)}},
-  year = {2016}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>Mnemonic Descent Method: A recurrent process applied for end-to-end face alignment</div>
-  <div class='authors'> G. Trigeorgis,  P. Snape,  E. Antonakos,  M. Nicolaou,  S. Zafeiriou</div>
-  <div class='rest'>Computer Vision and Pattern Recognition (CVPR), 2016</div>
-  <div class='description'>
-    
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    <a href='http://ibug.doc.ic.ac.uk/media/uploads/documents/trigeorgis2016mnemonic.pdf'>[pdf]</a>
-    
-    
-    
-    <a href='https://github.com/trigeorgis/mdm'>[code]</a>
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@inproceedings{trigeorgis_mdm16,
-  title = {{Mnemonic Descent Method: A recurrent process applied for end-to-end face alignment}},
-  author = {Trigeorgis, George and Snape, Patrick and Antonakos, Epameinondas and Nicolaou, Mihalis A. and Zafeiriou, Stefanos},
-  booktitle = {{Computer Vision and Pattern Recognition (CVPR)}},
-  year = {2016}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>Deep Canonical Time Warping</div>
-  <div class='authors'> G. Trigeorgis,  M. Nicolaou,  S. Zafeiriou,  B. Schuller</div>
-  <div class='rest'>Computer Vision and Pattern Recognition (CVPR), 2016</div>
-  <div class='description'>
-    
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    <a href='http://ibug.doc.ic.ac.uk/media/uploads/documents/0005.pdf'>[pdf]</a>
-    
-    
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@inproceedings{trigeorgis_dctw16,
-  title = {{Deep Canonical Time Warping}},
-  author = {Trigeorgis, George and Nicolaou, Mihalis and Zafeiriou, Stefanos and Schuller, Bjoern W.},
-  booktitle = {{Computer Vision and Pattern Recognition (CVPR)}},
-  year = {2016}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>Adieu Features? End-to- End Speech Emotion Recognition using a Deep Convolutional Recurrent Network</div>
-  <div class='authors'> G. Trigeorgis,  F. Ringeval,  R. B.,  E. Marchi,  M. Nicolaou,  B. Schuller,  S. Zafeiriou</div>
-  <div class='rest'>IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2016</div>
-  <div class='description'>
-    Oral. Winner of the IEEE Spoken Language Processing Student Grant.
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    <a href='http://ibug.doc.ic.ac.uk/media/uploads/documents/learning_audio_paralinguistics_from_the_raw_waveform.pdf'>[pdf]</a>
-    
-    
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@inproceedings{trigeorgis_icassp16,
-  author = {Trigeorgis, George and Ringeval, Fabien and B., Ray and Marchi, Erik and Nicolaou, Mihalis A. and Schuller, Bjoern and Zafeiriou, Stefanos},
-  booktitle = {IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
-  title = {Adieu Features? End-to- End Speech Emotion Recognition using a Deep Convolutional Recurrent Network},
-  year = {2016}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>Towards Deep Multimodal Alignment</div>
-  <div class='authors'> G. Trigeorgis,  M. Nicolaou,  S. Zafeiriou,  B. Schuller</div>
-  <div class='rest'>Neural Information Processing Systems (NIPS) Multimodal Machine Learning Workshop, 2015</div>
-  <div class='description'>
-    Spotlight.
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@inproceedings{trigeorgis_dctw15,
-  title = {{Towards Deep Multimodal Alignment}},
-  author = {Trigeorgis, George and Nicolaou, Mihalis and Zafeiriou, Stefanos and Schuller, Bjoern W.},
-  booktitle = {{Neural Information Processing Systems (NIPS) Multimodal Machine Learning Workshop}},
-  year = {2015}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        
-        
-        <div class='paper' ng-controller='paperCtrl'>
-  <div class='title'>A Deep Semi-NMF Model for Learning Hidden Representations</div>
-  <div class='authors'> G. Trigeorgis,  K. Bousmalis,  S. Zafeiriou,  B. Schuller</div>
-  <div class='rest'>International Conference on Machine Learning (ICML), 2014</div>
-  <div class='description'>
-    
-  </div>
-  <div class='icons'>
-    <!-- %a.fa.large.fa-file-text-o{'data-toggle' => 'tooltip', title: 'Bibtex', 'ng-click' => 'hideBibtex = !hideBibtex'} -->
-    <!-- %a.fa.large.fa-external-link{href: "" } -->
-    
-    
-    <a href='http://jmlr.org/proceedings/papers/v32/trigeorgis14.pdf'>[pdf]</a>
-    
-    
-    <a href='http://jmlr.org/proceedings/papers/v32/trigeorgis14-supp.pdf'>[supp]</a>
-    
-    
-    <a href='https://github.com/trigeorgis/deep-semi-nmf'>[code]</a>
-    
-    <a data-toggle='tooltip' ng-click='hideBibtex = !hideBibtex' title='Bibtex'>
-      [bibtex]
-    </a>
-  </div>
-  <div class='bibtex' ng-hide='hideBibtex'>
-    <div class='nonbindable' ng-non-bindable='true'>
-      <pre>@inproceedings{dsnmf2014,
-  title = {{A Deep Semi-NMF Model for Learning Hidden Representations}},
-  author = {Trigeorgis, George and Bousmalis, Konstantinos and Zafeiriou, Stefanos and Schuller, Bjoern W.},
-  booktitle = {{International Conference on Machine Learning (ICML)}},
-  year = {2014}
-}
-</pre>
-    </div>
-  </div>
-</div>
-
-        
-        
-        
-        
-      </div>
-    </div>
-  </div>
-</section>
-<section id='gallery'>
-  <div class='container'>
-    <div class='row'>
-      <div class='col-lg-12 text-center'>
-        <h2>Gallery</h2>
-        <hr class='star-primary'>
-      </div>
-    </div>
-    <div class='row'>
-      <div class='col-lg-12'>
-        <div class='image-container' id='gallery'>
-          pass
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
+      <div class="container hero-copy">
+        <div class="hero-kicker">
+          <span>MONOGRAPH · RESEARCH &amp; SYSTEMS</span>
+          <span class="hero-hint">Click the field above to drop a descent trajectory</span>
         </div>
-        <!-- Footer -->
-        <footer class='text-center' id='contact'>
-          <div class='footer-above'>
-            <div class='container'>
-              <div class='row'>
-                <div class='footer-col col-md-4'>
-                  <h3>Location</h3>
-                  <p>
-                    351, Huxley Building<br>DoC, Imperial College London<br>180 Queens Gate<br>SW7 2AZ, London, UK<br><a href='g.trigeorgis@imperial.ac.uk'>
-                      g.trigeorgis@imperial.ac.uk
-                    </a>
-                  </p>
-                </div>
-                <div class='footer-col col-md-4'>
-                  <h3>Around the Web</h3>
-                  <ul class='list-inline'>
-                    <li>
-                      <a class='btn-social btn-outline' href='https://facebook.com/gtrigeorgis'>
-                        <i class='fa fa-fw fa-facebook'></i>
-                      </a>
-                    </li>
-                    <li>
-                      <a class='btn-social btn-outline' href='https://plus.google.com/+GeorgeTrigeorgis'>
-                        <i class='fa fa-fw fa-google-plus'></i>
-                      </a>
-                    </li>
-                    <!-- %li -->
-                    <!-- %a.btn-social.btn-outline{:href => "#"} -->
-                    <!-- %i.fa.fa-fw.fa-twitter -->
-                    <li>
-                      <a class='btn-social btn-outline' href='https://www.linkedin.com/in/trigeorgis'>
-                        <i class='fa fa-fw fa-linkedin'></i>
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-              </div>
+
+        <h1 class="hero-title">
+          <span class="line-italic">George</span>
+          <span class="line-roman">Trigeorgis</span>
+        </h1>
+
+        <div class="hero-subgrid">
+          <p class="hero-statement">
+            I like to think about <em>optimisation problems</em> – unifying component analysis,
+            geometry and deep representation learning.
+          </p>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-label">CURRENT</span>
+              <span class="stat-val">Senior Quant, GQS – Citadel</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">DOCTORATE</span>
+              <span class="stat-val">PhD, Imperial College London</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">HONOUR</span>
+              <span class="stat-val">Google PhD Fellow · Machine Perception</span>
             </div>
           </div>
-          <div class='footer-below'>
-            <div class='container'>
-              <div class='row'>
-                <div class='col-lg-12'>
-                  Copyright © Trigeorgis 2016
-                </div>
-              </div>
-            </div>
-          </div>
-        </footer>
+        </div>
       </div>
+    </section>
+
+    <!-- 01 ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2 class="section-title">Practice &amp; Biography</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="about-grid">
+          <figure class="portrait-frame">
+            <div class="crop-mark tl" aria-hidden="true"></div>
+            <div class="crop-mark tr" aria-hidden="true"></div>
+            <div class="crop-mark bl" aria-hidden="true"></div>
+            <div class="crop-mark br" aria-hidden="true"></div>
+            <div class="portrait-inner">
+              <img src="/imgs/me-portrait-illustration-2.jpg" alt="Illustrated portrait of George Trigeorgis" loading="eager" />
+            </div>
+            <figcaption class="portrait-caption">
+              <span>FIG. 00 – G. TRIGEORGIS</span>
+              <span>PORTRAIT</span>
+            </figcaption>
+          </figure>
+
+          <div class="about-body">
+            <p class="lead">
+              Working as a senior quant for <strong>GQS, Citadel</strong>, at the
+              intersection of mathematical optimisation and learned representations.
+            </p>
+            <p>
+              I obtained my PhD in Machine Learning from the Department of Computing at
+              <strong>Imperial College London</strong> (2013–2017). My doctoral research focused on
+              the unification of classical component analysis techniques with deep learning,
+              predominantly for unsupervised and semi-supervised problems.
+            </p>
+            <p>
+              Across my published work, I have explored <strong>3D reconstruction</strong>,
+              <strong>object &amp; face alignment</strong>, <strong>facial biometrics</strong>,
+              <strong>manifold learning</strong> and <strong>end-to-end speech emotion recognition</strong>.
+            </p>
+            <p>
+              I am grateful to have been named a recipient of the
+              <a class="inline-link" href="https://research.googleblog.com/2017/04/announcing-2017-google-phd-fellows-for.html" target="_blank" rel="noopener">
+                Google PhD Fellowship in Machine Perception, Speech Technology, and Computer Vision
+              </a>.
+            </p>
+
+            <div class="disciplines">
+              <span class="disciplines-label">DISCIPLINES</span>
+              <ul class="tag-list">
+                <li>Optimisation</li>
+                <li>Deep Component Analysis</li>
+                <li>3D Reconstruction</li>
+                <li>Face Alignment</li>
+                <li>Manifold Learning</li>
+                <li>Domain Adaptation</li>
+                <li>Speech &amp; Emotion</li>
+                <li>Normal Estimation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 PUBLICATIONS -->
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Publication Index</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="pub-toolbar">
+          <div class="filter-group" role="tablist" aria-label="Filter publications">
+            <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="count" id="countAll">14</span></button>
+            <button class="filter-btn" data-filter="journal" role="tab" aria-selected="false">Journals <span class="count" id="countJournal">4</span></button>
+            <button class="filter-btn" data-filter="conference" role="tab" aria-selected="false">Conferences <span class="count" id="countConf">10</span></button>
+            <button class="filter-btn" data-filter="code" role="tab" aria-selected="false">With Code <span class="count" id="countCode">6</span></button>
+          </div>
+
+          <label class="search-wrap">
+            <span class="sr-only">Search publications</span>
+            <input type="search" id="pubSearch" placeholder="Filter by title, venue, year…" autocomplete="off" />
+          </label>
+        </div>
+
+        <ol class="pub-list" id="pubList" aria-live="polite"></ol>
+      </div>
+    </section>
+
+    <!-- 03 GENERATIVE PLATES (GALLERY) -->
+    <section class="section" id="plates">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2 class="section-title">Algorithmic Plates</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+
+        <p class="plates-intro">
+          Four interactive visual studies translating ideas from my papers into live mathematical drawings.
+          Move across or click any plate to perturb the system.
+        </p>
+
+        <div class="plates-grid">
+          <article class="plate-card">
+            <div class="plate-stage">
+              <canvas id="plateMdm" width="480" height="340"></canvas>
+            </div>
+            <div class="plate-meta">
+              <div class="plate-top">
+                <span class="plate-num">PLATE I</span>
+                <span class="plate-ref">CVPR · 2016</span>
+              </div>
+              <h3>Mnemonic Descent</h3>
+              <p>Recurrent landmark trajectories converging from perturbed initialisations onto a latent contour.</p>
+            </div>
+          </article>
+
+          <article class="plate-card">
+            <div class="plate-stage">
+              <canvas id="plateNormals" width="480" height="340"></canvas>
+            </div>
+            <div class="plate-meta">
+              <div class="plate-top">
+                <span class="plate-num">PLATE II</span>
+                <span class="plate-ref">CVPR · 2017</span>
+              </div>
+              <h3>Surface Normals</h3>
+              <p>Interactive photometric normal field – sweep the cursor to move the illumination vector across the manifold.</p>
+            </div>
+          </article>
+
+          <article class="plate-card">
+            <div class="plate-stage">
+              <canvas id="plateNmf" width="480" height="340"></canvas>
+            </div>
+            <div class="plate-meta">
+              <div class="plate-top">
+                <span class="plate-num">PLATE III</span>
+                <span class="plate-ref">ICML · 2014 / TPAMI · 2016</span>
+              </div>
+              <h3>Deep Semi-NMF</h3>
+              <p>Layered factorisation decomposing signal structure into hierarchical basis components.</p>
+            </div>
+          </article>
+
+          <article class="plate-card">
+            <div class="plate-stage">
+              <canvas id="plateDctw" width="480" height="340"></canvas>
+            </div>
+            <div class="plate-meta">
+              <div class="plate-top">
+                <span class="plate-num">PLATE IV</span>
+                <span class="plate-ref">CVPR · 2016 / TPAMI · 2018</span>
+              </div>
+              <h3>Canonical Time Warping</h3>
+              <p>Simultaneous temporal alignment and correlated latent projection of two asynchronous sequences.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 CONTACT -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2 class="section-title">Correspondence</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-primary">
+            <p class="contact-prompt">Get in touch or say hello:</p>
+            <a class="big-email" href="mailto:trigeorgis@gmail.com">trigeorgis@gmail.com</a>
+          </div>
+
+          <div class="contact-links">
+            <div class="contact-col">
+              <span class="col-label">ELSEWHERE</span>
+              <ul>
+                <li><a href="https://github.com/trigeorgis" target="_blank" rel="noopener">GitHub ↗</a></li>
+                <li><a href="https://www.linkedin.com/in/trigeorgis" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+                <li><a href="https://scholar.google.com/scholar?q=George+Trigeorgis" target="_blank" rel="noopener">Google Scholar ↗</a></li>
+                <li><a href="https://research.googleblog.com/2017/04/announcing-2017-google-phd-fellows-for.html" target="_blank" rel="noopener">Google PhD Fellowship ↗</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© George Trigeorgis</span>
+      <span class="footer-colophon">Set in Instrument Serif, Plus Jakarta Sans &amp; JetBrains Mono</span>
+      <a href="#top" class="back-top">Top ↑</a>
     </div>
-  </body>
+  </footer>
+
+  <script src="/publications.js"></script>
+  <script src="/art.js"></script>
+  <script src="/app.js"></script>
+</body>
 </html>
